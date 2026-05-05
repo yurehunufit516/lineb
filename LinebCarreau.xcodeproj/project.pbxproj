@@ -22,8 +22,8 @@
 		010000000000000000000146 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 010000000000000000000147 /* OnboardingView.swift */; };
 		010000000000000000000148 /* ExploreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 010000000000000000000149 /* ExploreView.swift */; };
 		010000000000000000000150 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 010000000000000000000153 /* Localizable.strings */; };
-		010000000000000000000154 /* AnalyticsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 010000000000000000000155 /* AnalyticsKit */; };
-		010000000000000000000157 /* LinebAnalyticsConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 010000000000000000000156 /* LinebAnalyticsConfig.swift */; };
+		010000000000000000000154 /* LinebLaunchKit in Frameworks */ = {isa = PBXBuildFile; productRef = 010000000000000000000155 /* LinebLaunchKit */; };
+		010000000000000000000157 /* LinebLaunchProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 010000000000000000000156 /* LinebLaunchProfile.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -43,7 +43,7 @@
 		010000000000000000000147 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		010000000000000000000149 /* ExploreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploreView.swift; sourceTree = "<group>"; };
 		010000000000000000000151 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
-		010000000000000000000156 /* LinebAnalyticsConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinebAnalyticsConfig.swift; sourceTree = "<group>"; };
+		010000000000000000000156 /* LinebLaunchProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinebLaunchProfile.swift; sourceTree = "<group>"; };
 		010000000000000000000159 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -52,7 +52,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				010000000000000000000154 /* AnalyticsKit in Frameworks */,
+				010000000000000000000154 /* LinebLaunchKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -77,7 +77,7 @@
 				010000000000000000000005 /* Components.swift */,
 				010000000000000000000013 /* BrandPalette.swift */,
 				010000000000000000000014 /* Localization.swift */,
-				010000000000000000000156 /* LinebAnalyticsConfig.swift */,
+				010000000000000000000156 /* LinebLaunchProfile.swift */,
 				010000000000000000000147 /* OnboardingView.swift */,
 				010000000000000000000006 /* HomeView.swift */,
 				010000000000000000000007 /* MatchCenterView.swift */,
@@ -115,7 +115,7 @@
 			);
 			name = LinebCarreau;
 			packageProductDependencies = (
-				010000000000000000000155 /* AnalyticsKit */,
+				010000000000000000000155 /* LinebLaunchKit */,
 			);
 			productName = LinebCarreau;
 			productReference = 010000000000000000000012 /* LinebCarreau.app */;
@@ -148,7 +148,7 @@
 			);
 			mainGroup = 010000000000000000000030;
 			packageReferences = (
-				010000000000000000000158 /* XCLocalSwiftPackageReference "Packages/AnalyticsKit" */,
+				010000000000000000000158 /* XCLocalSwiftPackageReference "Packages/LinebLaunchKit" */,
 			);
 			productRefGroup = 010000000000000000000034 /* Products */;
 			projectDirPath = "";
@@ -189,7 +189,7 @@
 				010000000000000000000112 /* BrandPalette.swift in Sources */,
 				010000000000000000000113 /* Localization.swift in Sources */,
 				010000000000000000000146 /* OnboardingView.swift in Sources */,
-				010000000000000000000157 /* LinebAnalyticsConfig.swift in Sources */,
+				010000000000000000000157 /* LinebLaunchProfile.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -419,17 +419,17 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		010000000000000000000158 /* XCLocalSwiftPackageReference "Packages/AnalyticsKit" */ = {
+		010000000000000000000158 /* XCLocalSwiftPackageReference "Packages/LinebLaunchKit" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = Packages/AnalyticsKit;
+			relativePath = Packages/LinebLaunchKit;
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		010000000000000000000155 /* AnalyticsKit */ = {
+		010000000000000000000155 /* LinebLaunchKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 010000000000000000000158 /* XCLocalSwiftPackageReference "Packages/AnalyticsKit" */;
-			productName = AnalyticsKit;
+			package = 010000000000000000000158 /* XCLocalSwiftPackageReference "Packages/LinebLaunchKit" */;
+			productName = LinebLaunchKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

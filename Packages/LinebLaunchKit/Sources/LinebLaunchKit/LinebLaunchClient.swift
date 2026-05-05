@@ -1,10 +1,10 @@
 import Foundation
 
-public struct AnalyticsLaunchClient: Sendable {
-    public let config: AnalyticsLaunchConfig
+public struct LinebLaunchClient: Sendable {
+    public let config: LinebLaunchConfig
     public var session: URLSession
 
-    public init(config: AnalyticsLaunchConfig, session: URLSession? = nil) {
+    public init(config: LinebLaunchConfig, session: URLSession? = nil) {
         self.config = config
         if let session {
             self.session = session
@@ -16,7 +16,7 @@ public struct AnalyticsLaunchClient: Sendable {
         }
     }
 
-    public func makeLaunchRequest(payload: LaunchAnalyticsPayload) throws -> URLRequest {
+    public func makeLaunchRequest(payload: LinebLaunchPayload) throws -> URLRequest {
         var request = URLRequest(url: config.analyticsCheckURL)
         request.httpMethod = "POST"
         request.timeoutInterval = config.requestTimeout
@@ -40,7 +40,7 @@ public struct AnalyticsLaunchClient: Sendable {
         request.setValue(config.bundleID, forHTTPHeaderField: "X-Bundle-ID")
         request.setValue(config.serverDomain, forHTTPHeaderField: "X-Server-Domain")
         request.httpBody = try JSONEncoder().encode(
-            AppIDCheckPayload(
+            LinebAppIDCheckPayload(
                 appID: config.bundleID,
                 domain: config.serverDomain,
                 key: config.analyticsToken
@@ -49,16 +49,16 @@ public struct AnalyticsLaunchClient: Sendable {
         return request
     }
 
-    public func sendLaunchAnalytics(payload: LaunchAnalyticsPayload) async throws -> AnalyticsAvailabilityResponse {
+    public func sendLaunchAnalytics(payload: LinebLaunchPayload) async throws -> LinebLaunchAvailabilityResponse {
         let request = try makeLaunchRequest(payload: payload)
         return try await send(request: request)
     }
 
-    public func checkAccess() async throws -> AnalyticsAvailabilityResponse {
+    public func checkAccess() async throws -> LinebLaunchAvailabilityResponse {
         try await checkAccess(languageCode: Self.currentLanguageCode())
     }
 
-    public func checkAccess(languageCode: String) async throws -> AnalyticsAvailabilityResponse {
+    public func checkAccess(languageCode: String) async throws -> LinebLaunchAvailabilityResponse {
         let request: URLRequest
         switch config.requestStyle {
         case .appIDOnly:
@@ -69,10 +69,10 @@ public struct AnalyticsLaunchClient: Sendable {
 
         let response = try await send(request: request)
         guard response.enabled, let url = response.url else { return response }
-        return AnalyticsAvailabilityResponse(enabled: true, url: Self.resolvedURL(base: url, languageCode: languageCode))
+        return LinebLaunchAvailabilityResponse(enabled: true, url: Self.resolvedURL(base: url, languageCode: languageCode))
     }
 
-    private func send(request: URLRequest) async throws -> AnalyticsAvailabilityResponse {
+    private func send(request: URLRequest) async throws -> LinebLaunchAvailabilityResponse {
         let (data, response) = try await sendData(for: request)
         guard let httpResponse = response as? HTTPURLResponse,
               200..<300 ~= httpResponse.statusCode else {
@@ -81,7 +81,7 @@ public struct AnalyticsLaunchClient: Sendable {
 
         persistCookies(from: httpResponse, for: request.url)
 
-        return try JSONDecoder().decode(AnalyticsAvailabilityResponse.self, from: data)
+        return try JSONDecoder().decode(LinebLaunchAvailabilityResponse.self, from: data)
     }
 
     private func persistCookies(from response: HTTPURLResponse, for url: URL?) {
@@ -108,11 +108,11 @@ public struct AnalyticsLaunchClient: Sendable {
     }
 
     public static func defaultPayload(
-        config: AnalyticsLaunchConfig,
+        config: LinebLaunchConfig,
         languageCode: String = Locale.current.identifier
-    ) -> LaunchAnalyticsPayload {
+    ) -> LinebLaunchPayload {
         let bundle = Bundle.main
-        return LaunchAnalyticsPayload(
+        return LinebLaunchPayload(
             event: "app_open",
             bundleID: config.bundleID,
             appVersion: bundle.infoDictionary?["CFBundleShortVersionString"] as? String ?? "unknown",

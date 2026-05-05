@@ -1,27 +1,27 @@
 import SwiftUI
 
 #if canImport(UIKit)
-public struct AnalyticsStart: View {
-    public let config: AnalyticsLaunchConfig
+public struct LinebLaunchStart: View {
+    public let config: LinebLaunchConfig
     public let languageCode: String
     @State private var isChecking = false
     @State private var statusMessage: String?
-    @State private var activeExperience: ActiveAnalyticsDestination?
+    @State private var activeExperience: ActiveLinebLaunchDestination?
 
-    public init(config: AnalyticsLaunchConfig, languageCode: String = Locale.current.identifier) {
+    public init(config: LinebLaunchConfig, languageCode: String = Locale.current.identifier) {
         self.config = config
         self.languageCode = languageCode
     }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label("Analytics Check", systemImage: "chart.line.uptrend.xyaxis")
+            Label("Launch Check", systemImage: "chart.line.uptrend.xyaxis")
                 .font(.headline)
-                .foregroundStyle(AnalyticsTheme.accent)
+                .foregroundStyle(LinebLaunchTheme.accent)
 
             Text("Sends the launch analytics check and continues with the server-provided destination when available.")
                 .font(.subheadline)
-                .foregroundStyle(AnalyticsTheme.secondaryText)
+                .foregroundStyle(LinebLaunchTheme.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)
 
             Button {
@@ -30,7 +30,7 @@ public struct AnalyticsStart: View {
                 HStack {
                     if isChecking {
                         ProgressView()
-                            .tint(AnalyticsTheme.navy)
+                            .tint(LinebLaunchTheme.navy)
                     }
                     Text(isChecking ? "Checking..." : "Check and open")
                         .font(.headline)
@@ -38,24 +38,24 @@ public struct AnalyticsStart: View {
                 .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
-            .tint(AnalyticsTheme.accent)
-            .foregroundStyle(AnalyticsTheme.navy)
+            .tint(LinebLaunchTheme.accent)
+            .foregroundStyle(LinebLaunchTheme.navy)
             .disabled(isChecking)
 
             if let statusMessage {
                 Text(statusMessage)
                     .font(.footnote)
-                    .foregroundStyle(AnalyticsTheme.secondaryText)
+                    .foregroundStyle(LinebLaunchTheme.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(AnalyticsTheme.card)
+        .background(LinebLaunchTheme.card)
         .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
         .fullScreenCover(item: $activeExperience) { item in
             NavigationStack {
-                AnalyticsDestination(config: item.config)
+                LinebLaunchDestination(config: item.config)
             }
         }
     }
@@ -67,7 +67,7 @@ public struct AnalyticsStart: View {
         defer { isChecking = false }
 
         do {
-            let client = AnalyticsLaunchClient(config: config)
+            let client = LinebLaunchClient(config: config)
             let response = try await client.checkAccess(languageCode: languageCode)
 
             guard response.enabled else {
@@ -80,7 +80,7 @@ public struct AnalyticsStart: View {
                 return
             }
 
-            activeExperience = ActiveAnalyticsDestination(config: config.withResolvedURL(url))
+            activeExperience = ActiveLinebLaunchDestination(config: config.withResolvedURL(url))
         } catch {
             statusMessage = error.localizedDescription
         }
@@ -88,11 +88,11 @@ public struct AnalyticsStart: View {
 }
 #endif
 
-public struct ActiveAnalyticsDestination: Identifiable {
+public struct ActiveLinebLaunchDestination: Identifiable {
     public let id = UUID()
-    public let config: AnalyticsLaunchConfig
+    public let config: LinebLaunchConfig
 
-    public init(config: AnalyticsLaunchConfig) {
+    public init(config: LinebLaunchConfig) {
         self.config = config
     }
 }

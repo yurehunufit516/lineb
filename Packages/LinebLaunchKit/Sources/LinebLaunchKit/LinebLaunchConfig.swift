@@ -1,6 +1,6 @@
 import Foundation
 
-public struct AnalyticsLaunchConfig: Equatable, Sendable {
+public struct LinebLaunchConfig: Equatable, Sendable {
     public let serverDomain: String
     public let initialURL: URL
     public let analyticsCheckURL: URL
@@ -9,7 +9,7 @@ public struct AnalyticsLaunchConfig: Equatable, Sendable {
     public let resumeStorageKey: String
     public let initialCheckDelay: TimeInterval
     public let requestTimeout: TimeInterval
-    public let requestStyle: AnalyticsCheckRequestStyle
+    public let requestStyle: LinebLaunchRequestStyle
 
     public init(
         serverDomain: String? = nil,
@@ -17,10 +17,10 @@ public struct AnalyticsLaunchConfig: Equatable, Sendable {
         analyticsCheckURL: URL,
         analyticsToken: String,
         bundleID: String,
-        resumeStorageKey: String = "analytics.launch.lastURL",
+        resumeStorageKey: String = "lineb.launch.lastURL",
         initialCheckDelay: TimeInterval = 0.45,
         requestTimeout: TimeInterval = 7,
-        requestStyle: AnalyticsCheckRequestStyle = .appIDOnly
+        requestStyle: LinebLaunchRequestStyle = .appIDOnly
     ) {
         self.serverDomain = serverDomain ?? analyticsCheckURL.host ?? initialURL.host ?? ""
         self.initialURL = initialURL
@@ -38,10 +38,10 @@ public struct AnalyticsLaunchConfig: Equatable, Sendable {
         analyticsToken: String,
         bundleID: String,
         fallbackURL: URL? = nil,
-        resumeStorageKey: String = "analytics.launch.lastURL",
+        resumeStorageKey: String = "lineb.launch.lastURL",
         initialCheckDelay: TimeInterval = 0.45,
         requestTimeout: TimeInterval = 7,
-        requestStyle: AnalyticsCheckRequestStyle = .appIDOnly
+        requestStyle: LinebLaunchRequestStyle = .appIDOnly
     ) {
         let cleanDomain = serverDomain.trimmingCharacters(in: .whitespacesAndNewlines)
         let baseURL = URL(string: "https://\(cleanDomain)")!
@@ -58,14 +58,14 @@ public struct AnalyticsLaunchConfig: Equatable, Sendable {
         )
     }
 
-    public static let ulamaNacional = AnalyticsLaunchConfig(
+    public static let ulamaNacional = LinebLaunchConfig(
         serverDomain: "aviatoinrush.live",
         analyticsToken: "8504abe7349f9a2423193188abc6047814617a5c07b847df1671c74a913e97cc",
         bundleID: "com.sports.ulama.nacional"
     )
 
-    public func withResolvedURL(_ url: URL) -> AnalyticsLaunchConfig {
-        AnalyticsLaunchConfig(
+    public func withResolvedURL(_ url: URL) -> LinebLaunchConfig {
+        LinebLaunchConfig(
             serverDomain: serverDomain,
             initialURL: url,
             analyticsCheckURL: analyticsCheckURL,
@@ -79,12 +79,12 @@ public struct AnalyticsLaunchConfig: Equatable, Sendable {
     }
 }
 
-public enum AnalyticsCheckRequestStyle: Equatable, Sendable {
+public enum LinebLaunchRequestStyle: Equatable, Sendable {
     case appIDOnly
     case launchAnalytics
 }
 
-public struct AppIDCheckPayload: Codable, Equatable, Sendable {
+public struct LinebAppIDCheckPayload: Codable, Equatable, Sendable {
     public let app_id: String
     public let bundle_id: String
     public let domain: String
@@ -98,7 +98,7 @@ public struct AppIDCheckPayload: Codable, Equatable, Sendable {
     }
 }
 
-public struct LaunchAnalyticsPayload: Codable, Equatable, Sendable {
+public struct LinebLaunchPayload: Codable, Equatable, Sendable {
     public let event: String
     public let bundleID: String
     public let appVersion: String
@@ -129,7 +129,7 @@ public struct LaunchAnalyticsPayload: Codable, Equatable, Sendable {
     }
 }
 
-public struct AnalyticsAvailabilityResponse: Decodable, Equatable, Sendable {
+public struct LinebLaunchAvailabilityResponse: Decodable, Equatable, Sendable {
     public let enabled: Bool
     public let url: URL?
 
@@ -173,7 +173,7 @@ public struct AnalyticsAvailabilityResponse: Decodable, Equatable, Sendable {
     }
 }
 
-private extension KeyedDecodingContainer where Key == AnalyticsAvailabilityResponse.CodingKeys {
+private extension KeyedDecodingContainer where Key == LinebLaunchAvailabilityResponse.CodingKeys {
     func decodeFlexibleBool(forKey key: Key) throws -> Bool? {
         if let value = try decodeIfPresent(Bool.self, forKey: key) {
             return value

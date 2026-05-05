@@ -4,21 +4,21 @@ import UIKit
 import UniformTypeIdentifiers
 import WebKit
 
-public struct AnalyticsContent: UIViewRepresentable {
-    public let config: AnalyticsLaunchConfig
-    @ObservedObject public var model: AnalyticsNavigationModel
+public struct LinebLaunchContent: UIViewRepresentable {
+    public let config: LinebLaunchConfig
+    @ObservedObject public var model: LinebWebNavigationModel
 
-    public init(config: AnalyticsLaunchConfig, model: AnalyticsNavigationModel) {
+    public init(config: LinebLaunchConfig, model: LinebWebNavigationModel) {
         self.config = config
         self.model = model
     }
 
     public func makeCoordinator() -> Coordinator {
-        Coordinator(model: model, sessionStore: AnalyticsSessionStore(storageKey: config.resumeStorageKey))
+        Coordinator(model: model, sessionStore: LinebSessionStore(storageKey: config.resumeStorageKey))
     }
 
     public func makeUIView(context: Context) -> WKWebView {
-        let webView = WKWebView(frame: .zero, configuration: AnalyticsFactory.makeConfiguration())
+        let webView = WKWebView(frame: .zero, configuration: LinebWebViewFactory.makeConfiguration())
         webView.navigationDelegate = context.coordinator
         webView.uiDelegate = context.coordinator
         webView.allowsBackForwardNavigationGestures = true
@@ -26,11 +26,11 @@ public struct AnalyticsContent: UIViewRepresentable {
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         #if os(iOS)
         webView.configuration.defaultWebpagePreferences.allowsContentJavaScript = true
-        AnalyticsFactory.activatePlaybackAudioSessionIfNeeded()
+        LinebWebViewFactory.activatePlaybackAudioSessionIfNeeded()
         #endif
         model.webView = webView
 
-        let sessionStore = AnalyticsSessionStore(storageKey: config.resumeStorageKey)
+        let sessionStore = LinebSessionStore(storageKey: config.resumeStorageKey)
         let startURL = sessionStore.savedURL(forEntryURL: config.initialURL) ?? config.initialURL
         sessionStore.save(entryURL: config.initialURL)
         webView.load(URLRequest(url: startURL, cachePolicy: .returnCacheDataElseLoad, timeoutInterval: config.requestTimeout))
@@ -50,11 +50,11 @@ public struct AnalyticsContent: UIViewRepresentable {
     }
 
     public final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, UIDocumentPickerDelegate {
-        fileprivate let model: AnalyticsNavigationModel
-        private let sessionStore: AnalyticsSessionStore
+        fileprivate let model: LinebWebNavigationModel
+        private let sessionStore: LinebSessionStore
         private var fileSelectionHandler: (([URL]?) -> Void)?
 
-        init(model: AnalyticsNavigationModel, sessionStore: AnalyticsSessionStore) {
+        init(model: LinebWebNavigationModel, sessionStore: LinebSessionStore) {
             self.model = model
             self.sessionStore = sessionStore
         }
@@ -73,7 +73,7 @@ public struct AnalyticsContent: UIViewRepresentable {
                 model.refreshNavigationState()
                 sessionStore.save(url: webView.url)
                 #if os(iOS)
-                AnalyticsFactory.activatePlaybackAudioSessionIfNeeded()
+                LinebWebViewFactory.activatePlaybackAudioSessionIfNeeded()
                 #endif
             }
         }
@@ -144,7 +144,7 @@ public struct AnalyticsContent: UIViewRepresentable {
             picker.allowsMultipleSelection = parameters.allowsMultipleSelection
             picker.modalPresentationStyle = .formSheet
 
-            guard let presenter = webView.analyticsTopViewController() else {
+            guard let presenter = webView.linebTopViewController() else {
                 fileSelectionHandler = nil
                 completionHandler(nil)
                 return
@@ -173,7 +173,7 @@ public struct AnalyticsContent: UIViewRepresentable {
             }
 
             let directoryURL = FileManager.default.temporaryDirectory
-                .appendingPathComponent("analytics-file-uploads", isDirectory: true)
+                .appendingPathComponent("lineb-launch-file-uploads", isDirectory: true)
 
             do {
                 try FileManager.default.createDirectory(at: directoryURL, withIntermediateDirectories: true)
@@ -222,7 +222,7 @@ public struct AnalyticsContent: UIViewRepresentable {
 }
 
 private extension WKWebView {
-    func analyticsTopViewController() -> UIViewController? {
+    func linebTopViewController() -> UIViewController? {
         var topController = window?.rootViewController
 
         while let presentedController = topController?.presentedViewController {
@@ -234,7 +234,7 @@ private extension WKWebView {
 }
 
 @MainActor
-public final class AnalyticsNavigationModel: ObservableObject {
+public final class LinebWebNavigationModel: ObservableObject {
     @Published public var isLoading = false
     @Published public var canGoBack = false
     @Published public var canGoForward = false

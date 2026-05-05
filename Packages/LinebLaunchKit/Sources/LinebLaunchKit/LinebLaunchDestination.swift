@@ -1,31 +1,31 @@
 import SwiftUI
 
 #if canImport(UIKit)
-public struct AnalyticsDestination: View {
-    public let config: AnalyticsLaunchConfig
-    @StateObject private var model = AnalyticsNavigationModel()
+public struct LinebLaunchDestination: View {
+    public let config: LinebLaunchConfig
+    @StateObject private var model = LinebWebNavigationModel()
 
-    public init(config: AnalyticsLaunchConfig) {
+    public init(config: LinebLaunchConfig) {
         self.config = config
     }
 
     public var body: some View {
         GeometryReader { proxy in
             ZStack(alignment: .top) {
-                AnalyticsTheme.overlay
+                LinebLaunchTheme.overlay
                     .ignoresSafeArea()
 
-                AnalyticsContent(config: config, model: model)
+                LinebLaunchContent(config: config, model: model)
                     .padding(.top, webContentTopInset(topInset: proxy.safeAreaInsets.top))
                     .ignoresSafeArea(edges: [.horizontal, .bottom])
 
-                analyticsControls(topInset: proxy.safeAreaInsets.top, width: proxy.size.width)
+                launchControls(topInset: proxy.safeAreaInsets.top, width: proxy.size.width)
 
                 if model.isLoading {
                     ProgressView()
-                        .tint(AnalyticsTheme.accent)
+                        .tint(LinebLaunchTheme.accent)
                         .padding(10)
-                        .background(AnalyticsTheme.overlay.opacity(0.85))
+                        .background(LinebLaunchTheme.overlay.opacity(0.85))
                         .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                         .padding(.top, webContentTopInset(topInset: proxy.safeAreaInsets.top) + 16)
                 }
@@ -41,12 +41,12 @@ public struct AnalyticsDestination: View {
                             model.reload()
                         }
                         .buttonStyle(.borderedProminent)
-                        .tint(AnalyticsTheme.accent)
-                        .foregroundStyle(AnalyticsTheme.navy)
+                        .tint(LinebLaunchTheme.accent)
+                        .foregroundStyle(LinebLaunchTheme.navy)
                     }
                     .padding(16)
                     .foregroundStyle(.white)
-                    .background(AnalyticsTheme.overlay.opacity(0.92))
+                    .background(LinebLaunchTheme.overlay.opacity(0.92))
                     .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                     .padding(20)
                     .padding(.top, webContentTopInset(topInset: proxy.safeAreaInsets.top))
@@ -55,7 +55,7 @@ public struct AnalyticsDestination: View {
             .ignoresSafeArea()
         }
         .onAppear {
-            AnalyticsFactory.prewarm(url: config.initialURL, timeout: config.requestTimeout)
+            LinebWebViewFactory.prewarm(url: config.initialURL, timeout: config.requestTimeout)
         }
     }
 
@@ -67,21 +67,21 @@ public struct AnalyticsDestination: View {
         width >= 430 ? 168 : 148
     }
 
-    private func analyticsControls(topInset: CGFloat, width: CGFloat) -> some View {
+    private func launchControls(topInset: CGFloat, width: CGFloat) -> some View {
         HStack {
             HStack(spacing: 8) {
-                analyticsControlButton(systemName: "chevron.left", isEnabled: model.canGoBack) {
+                launchControlButton(systemName: "chevron.left", isEnabled: model.canGoBack) {
                     model.goBack()
                 }
 
-                analyticsControlButton(systemName: "chevron.right", isEnabled: model.canGoForward) {
+                launchControlButton(systemName: "chevron.right", isEnabled: model.canGoForward) {
                     model.goForward()
                 }
             }
 
             Spacer(minLength: dynamicIslandClearance(width: width))
 
-            analyticsControlButton(systemName: "arrow.clockwise", isEnabled: true) {
+            launchControlButton(systemName: "arrow.clockwise", isEnabled: true) {
                 model.reload()
             }
         }
@@ -89,7 +89,7 @@ public struct AnalyticsDestination: View {
         .padding(.top, max(topInset - 4, 8))
     }
 
-    private func analyticsControlButton(
+    private func launchControlButton(
         systemName: String,
         isEnabled: Bool,
         action: @escaping () -> Void

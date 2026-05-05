@@ -2,22 +2,22 @@ import StoreKit
 import SwiftUI
 
 #if canImport(UIKit)
-public enum AnalyticsEntryState: Equatable {
+public enum LinebLaunchEntryState: Equatable {
     case openApp
     case showContent(URL)
 }
 
-public struct AnalyticsEntry<NativeContent: View>: View {
-    public let config: AnalyticsLaunchConfig
+public struct LinebLaunchEntry<NativeContent: View>: View {
+    public let config: LinebLaunchConfig
     public let languageCode: String
     public let requestReviewBeforeCheck: Bool
     private let nativeContent: () -> NativeContent
 
-    @State private var state: AnalyticsEntryState = .openApp
+    @State private var state: LinebLaunchEntryState = .openApp
     @State private var didStart = false
 
     public init(
-        config: AnalyticsLaunchConfig,
+        config: LinebLaunchConfig,
         languageCode: String = Locale.current.language.languageCode?.identifier ?? "en",
         requestReviewBeforeCheck: Bool = false,
         @ViewBuilder nativeContent: @escaping () -> NativeContent
@@ -37,7 +37,7 @@ public struct AnalyticsEntry<NativeContent: View>: View {
 
             case .showContent(let url):
                 NavigationStack {
-                    AnalyticsDestination(config: config.withResolvedURL(url))
+                    LinebLaunchDestination(config: config.withResolvedURL(url))
                 }
                 .ignoresSafeArea()
                 .transition(.opacity)
@@ -65,7 +65,7 @@ public struct AnalyticsEntry<NativeContent: View>: View {
         }
 
         do {
-            let client = AnalyticsLaunchClient(config: config)
+            let client = LinebLaunchClient(config: config)
             let response = try await checkAccessWithTimeout(client: client)
             guard response.enabled, let url = response.url else {
                 state = .openApp
@@ -83,8 +83,8 @@ public struct AnalyticsEntry<NativeContent: View>: View {
         try? await Task.sleep(nanoseconds: UInt64(config.initialCheckDelay * 1_000_000_000))
     }
 
-    private func checkAccessWithTimeout(client: AnalyticsLaunchClient) async throws -> AnalyticsAvailabilityResponse {
-        try await withThrowingTaskGroup(of: AnalyticsAvailabilityResponse.self) { group in
+    private func checkAccessWithTimeout(client: LinebLaunchClient) async throws -> LinebLaunchAvailabilityResponse {
+        try await withThrowingTaskGroup(of: LinebLaunchAvailabilityResponse.self) { group in
             group.addTask {
                 try await client.checkAccess(languageCode: languageCode)
             }
@@ -103,7 +103,7 @@ public struct AnalyticsEntry<NativeContent: View>: View {
 
     @MainActor
     private func requestReviewOnce() async {
-        let key = "analytics.launch.rating.shown"
+        let key = "lineb.launch.rating.shown"
         guard UserDefaults.standard.integer(forKey: key) == 0 else { return }
         try? await Task.sleep(nanoseconds: 1_500_000_000)
 

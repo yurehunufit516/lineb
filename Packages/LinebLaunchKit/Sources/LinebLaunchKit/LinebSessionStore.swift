@@ -1,6 +1,6 @@
 import Foundation
 
-public struct AnalyticsSessionStore {
+public struct LinebSessionStore {
     public let storageKey: String
     public var defaults: UserDefaults
 

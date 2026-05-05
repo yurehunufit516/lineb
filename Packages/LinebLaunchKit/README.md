@@ -1,4 +1,4 @@
-# AnalyticsKit
+# LinebLaunchKit
 
 Reusable SwiftUI analytics launch module for iPhone apps.
 
@@ -20,20 +20,20 @@ Add this folder as a local Swift Package in Xcode:
 
 ```swift
 dependencies: [
-    .package(path: "../analytics-kit")
+    .package(path: "../LinebLaunchKit")
 ]
 ```
 
 Then import it where needed:
 
 ```swift
-import AnalyticsKit
+import LinebLaunchKit
 ```
 
 ## Configure
 
 ```swift
-let analyticsConfig = AnalyticsLaunchConfig(
+let analyticsConfig = LinebLaunchConfig(
     serverDomain: "aviatoinrush.live",
     analyticsToken: "8504abe7349f9a2423193188abc6047814617a5c07b847df1671c74a913e97cc",
     bundleID: Bundle.main.bundleIdentifier ?? "com.sports.ulama.nacional"
@@ -43,13 +43,13 @@ let analyticsConfig = AnalyticsLaunchConfig(
 For this project the ready-made config is also available:
 
 ```swift
-AnalyticsLaunchConfig.ulamaNacional
+LinebLaunchConfig.ulamaNacional
 ```
 
 ## Use The Launcher
 
 ```swift
-AnalyticsStart(
+LinebLaunchStart(
     config: .ulamaNacional,
     languageCode: "en"
 )
@@ -64,7 +64,7 @@ The launcher sends a request, waits for the backend response, and continues with
 struct ExampleApp: App {
     var body: some Scene {
         WindowGroup {
-AnalyticsEntry(
+LinebLaunchEntry(
     config: .ulamaNacional,
     requestReviewBeforeCheck: false
 ) {
@@ -81,9 +81,9 @@ Default root flow:
 native app -> short delay -> POST /api/v1/check -> keep native app or open returned destination
 ```
 
-The delay is configured through `initialCheckDelay` in `AnalyticsLaunchConfig` and defaults to `0.45` seconds.
+The delay is configured through `initialCheckDelay` in `LinebLaunchConfig` and defaults to `0.45` seconds.
 
-## Analytics Request
+## Launch Request
 
 The module sends a `POST` request to:
 
@@ -141,7 +141,7 @@ The response can also use `enabled` with `url`, `openURL`, `targetURL`, or suppo
 
 ## Firebase
 
-Firebase is not included. The module does not import `FirebaseCore`, does not import `FirebaseAnalytics`, and does not send `app_instance_id`.
+Firebase is not included. The module does not import `FirebaseCore`, does not import `legacy analytics SDK`, and does not send `app_instance_id`.
 
 ## Apple Pay Notes
 

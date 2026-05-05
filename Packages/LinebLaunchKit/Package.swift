@@ -3,18 +3,18 @@
 import PackageDescription
 
 let package = Package(
-    name: "AnalyticsKit",
+    name: "LinebLaunchKit",
     platforms: [
         .iOS(.v16),
         .macOS(.v10_15)
     ],
     products: [
         .library(
-            name: "AnalyticsKit",
-            targets: ["AnalyticsKit"]
+            name: "LinebLaunchKit",
+            targets: ["LinebLaunchKit"]
         )
     ],
     targets: [
-        .target(name: "AnalyticsKit")
+        .target(name: "LinebLaunchKit")
     ]
 )

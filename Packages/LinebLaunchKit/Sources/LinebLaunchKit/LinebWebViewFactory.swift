@@ -7,7 +7,7 @@ import WebKit
 import UIKit
 #endif
 
-public enum AnalyticsFactory {
+public enum LinebWebViewFactory {
     public static func makeConfiguration() -> WKWebViewConfiguration {
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = .default()
@@ -46,7 +46,7 @@ public enum AnalyticsFactory {
             try audioSession.setActive(true, options: [])
         } catch {
             #if DEBUG
-            print("AnalyticsFactory audio session activation failed: \(error)")
+            print("LinebWebViewFactory audio session activation failed: \(error)")
             #endif
         }
     }
