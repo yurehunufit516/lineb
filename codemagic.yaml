@@ -1,6 +1,6 @@
 workflows:
   ios-release:
-    name: iOS Release
+    name: Lineb Joute iOS Release
     max_build_duration: 120
     instance_type: mac_mini_m2
 
@@ -8,12 +8,12 @@ workflows:
       xcode: latest
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.sports.mel.tejo
+        bundle_identifier: com.lineb.joute
 
       vars:
-        APP_STORE_APPLE_ID: "6764607128"
-        XCODE_PROJECT: "MelTejo.xcodeproj"
-        XCODE_SCHEME: "MelTejo"
+        APP_STORE_APPLE_ID: "6766490453"
+        XCODE_PROJECT: "LinebCarreau.xcodeproj"
+        XCODE_SCHEME: "LinebCarreau"
 
     integrations:
       app_store_connect: codemagic

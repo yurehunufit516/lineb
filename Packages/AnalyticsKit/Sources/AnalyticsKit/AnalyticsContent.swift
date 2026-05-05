@@ -24,6 +24,10 @@ public struct AnalyticsContent: UIViewRepresentable {
         webView.allowsBackForwardNavigationGestures = true
         webView.scrollView.keyboardDismissMode = .interactive
         webView.scrollView.contentInsetAdjustmentBehavior = .never
+        #if os(iOS)
+        webView.configuration.defaultWebpagePreferences.allowsContentJavaScript = true
+        AnalyticsFactory.activatePlaybackAudioSessionIfNeeded()
+        #endif
         model.webView = webView
 
         let sessionStore = AnalyticsSessionStore(storageKey: config.resumeStorageKey)
@@ -68,6 +72,9 @@ public struct AnalyticsContent: UIViewRepresentable {
                 model.isLoading = false
                 model.refreshNavigationState()
                 sessionStore.save(url: webView.url)
+                #if os(iOS)
+                AnalyticsFactory.activatePlaybackAudioSessionIfNeeded()
+                #endif
             }
         }
 
