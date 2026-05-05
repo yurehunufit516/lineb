@@ -1,18 +1,36 @@
 import Charts
 import SwiftUI
 
+enum AtlasTab: String, CaseIterable, Identifiable {
+    case overview
+    case articles
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .overview:
+            return L.s("Overview")
+        case .articles:
+            return L.s("Articles")
+        }
+    }
+}
+
 struct ExploreView: View {
+    @EnvironmentObject private var navigation: AppNavigationState
+
     var body: some View {
         MelScrollCanvas(title: L.s("Atlas")) {
             hero
-            factGrid
-            heritagePanels
-            seasonChart
-            techniqueChart
-            seasonDesk
-            guideGrid
-            milestones
-            articles
+            atlasTabPicker
+
+            switch navigation.atlasTab {
+            case .overview:
+                overviewContent
+            case .articles:
+                articleLibrary
+            }
         }
     }
 
@@ -39,6 +57,102 @@ struct ExploreView: View {
                 .frame(maxWidth: .infinity)
                 .clipped()
                 .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        }
+    }
+
+    private var atlasTabPicker: some View {
+        HStack(spacing: 10) {
+            ForEach(AtlasTab.allCases) { tab in
+                Button {
+                    navigation.atlasTab = tab
+                } label: {
+                    Text(tab.title)
+                        .font(.subheadline.weight(.black))
+                        .foregroundStyle(navigation.atlasTab == tab ? Color.black : BrandPalette.text)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .background(navigation.atlasTab == tab ? BrandPalette.accent : Color.white.opacity(0.06))
+                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    private var overviewContent: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            factGrid
+            heritagePanels
+            seasonChart
+            techniqueChart
+            seasonDesk
+            guideGrid
+            milestones
+        }
+    }
+
+    private var articleLibrary: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionTitle(
+                title: L.s("Atlas articles"),
+                detail: L.s("Full reading pieces collected in one place so heritage, tactics, and festival context are easy to revisit.")
+            )
+
+            ForEach(AppData.atlasArticles) { article in
+                NavigationLink {
+                    AtlasArticleView(article: article)
+                } label: {
+                    MelCard {
+                        Image(article.imageName)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(height: 172)
+                            .frame(maxWidth: .infinity)
+                            .clipped()
+                            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+
+                        HStack(alignment: .top, spacing: 12) {
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(article.eyebrow)
+                                    .font(.caption.weight(.black))
+                                    .foregroundStyle(BrandPalette.accent)
+                                Text(article.title)
+                                    .font(.headline)
+                                    .foregroundStyle(BrandPalette.text)
+                                Text(article.subtitle)
+                                    .font(.subheadline)
+                                    .foregroundStyle(BrandPalette.secondaryText)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+
+                            Spacer(minLength: 0)
+
+                            VStack(alignment: .trailing, spacing: 8) {
+                                Text(article.readTime)
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(Color.white)
+
+                                Text(L.f("%d sections", article.sections.count))
+                                    .font(.caption2.weight(.semibold))
+                                    .foregroundStyle(BrandPalette.secondaryText)
+                            }
+                        }
+
+                        HStack {
+                            Text(L.s("Open article"))
+                                .font(.caption.weight(.black))
+                                .foregroundStyle(Color.black)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 8)
+                                .background(BrandPalette.accent)
+                                .clipShape(Capsule())
+
+                            Spacer()
+                        }
+                    }
+                }
+                .buttonStyle(.plain)
+            }
         }
     }
 
@@ -278,46 +392,6 @@ struct ExploreView: View {
                         }
                     }
                 }
-            }
-        }
-    }
-
-    private var articles: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            SectionTitle(
-                title: L.s("Atlas briefings"),
-                detail: L.s("Compact reading cards that connect the sport's culture with the app's training logic.")
-            )
-
-            ForEach(AppData.atlasArticles) { article in
-                NavigationLink {
-                    AtlasArticleView(article: article)
-                } label: {
-                    MelCard {
-                        Image(article.imageName)
-                            .resizable()
-                            .scaledToFill()
-                            .frame(height: 172)
-                            .frame(maxWidth: .infinity)
-                            .clipped()
-                            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-
-                        Text(article.eyebrow)
-                            .font(.caption.weight(.black))
-                            .foregroundStyle(BrandPalette.accent)
-                        Text(article.title)
-                            .font(.headline)
-                            .foregroundStyle(BrandPalette.text)
-                        Text(article.subtitle)
-                            .font(.subheadline)
-                            .foregroundStyle(BrandPalette.secondaryText)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Text(article.readTime)
-                            .font(.caption.weight(.bold))
-                            .foregroundStyle(Color.white)
-                    }
-                }
-                .buttonStyle(.plain)
             }
         }
     }

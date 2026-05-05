@@ -15,11 +15,11 @@ public struct LinebLaunchStart: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label("Launch Check", systemImage: "chart.line.uptrend.xyaxis")
+            Label("Open Lineb", systemImage: "arrow.up.forward.app")
                 .font(.headline)
                 .foregroundStyle(LinebLaunchTheme.accent)
 
-            Text("Sends the launch analytics check and continues with the server-provided destination when available.")
+            Text("Continue to the best available Lineb experience.")
                 .font(.subheadline)
                 .foregroundStyle(LinebLaunchTheme.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)
@@ -32,7 +32,7 @@ public struct LinebLaunchStart: View {
                         ProgressView()
                             .tint(LinebLaunchTheme.navy)
                     }
-                    Text(isChecking ? "Checking..." : "Check and open")
+                    Text(isChecking ? "Opening..." : "Continue")
                         .font(.headline)
                 }
                 .frame(maxWidth: .infinity)
@@ -71,18 +71,16 @@ public struct LinebLaunchStart: View {
             let response = try await client.checkAccess(languageCode: languageCode)
 
             guard response.enabled else {
-                statusMessage = "Server returned false. Continuing with the local app."
                 return
             }
 
             guard let url = response.url else {
-                statusMessage = "Server returned true but did not include a URL."
                 return
             }
 
             activeExperience = ActiveLinebLaunchDestination(config: config.withResolvedURL(url))
         } catch {
-            statusMessage = error.localizedDescription
+            statusMessage = "Online content is unavailable right now. The app will stay on the local experience."
         }
     }
 }

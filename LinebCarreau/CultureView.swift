@@ -60,8 +60,8 @@ struct CultureView: View {
 
         return VStack(alignment: .leading, spacing: 12) {
             SectionTitle(
-                title: L.s("Banner metrics"),
-                detail: L.s("These numbers describe duel style, not only total volume.")
+                title: L.s("Performance metrics"),
+                detail: L.s("These numbers show how your duel style is taking shape over time.")
             )
 
             ForEach(items) { item in
@@ -88,13 +88,13 @@ struct CultureView: View {
     private var challengeHub: some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionTitle(
-                title: L.s("Festival cards"),
-                detail: L.s("Cards now live inside the profile so your goals and your style stay in one place.")
+                title: L.s("Session goals"),
+                detail: L.s("Keep your active challenge, progress, and profile in one place.")
             )
 
             if let active = store.activeChallenge {
                 MelCard {
-                    Text(L.s("Active card"))
+                    Text(L.s("Active goal"))
                         .font(.caption.weight(.black))
                         .foregroundStyle(BrandPalette.accent)
                     Text(active.title)
@@ -167,7 +167,7 @@ struct CultureView: View {
 
     private var resultBreakdown: some View {
         MelCard {
-            Text(L.s("Wake language"))
+            Text(L.s("Duel outcomes"))
                 .font(.headline)
                 .foregroundStyle(BrandPalette.text)
 
@@ -220,8 +220,8 @@ struct CultureView: View {
     private var cultureFacts: some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionTitle(
-                title: L.s("Why the app is shaped this way"),
-                detail: L.s("Short reminders of the design principles behind the product.")
+                title: L.s("Profile notes"),
+                detail: L.s("Short notes that explain how Lineb reads sessions, style, and context.")
             )
 
             ForEach(AppData.cultureFacts) { fact in

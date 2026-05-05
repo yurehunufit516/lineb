@@ -25,7 +25,7 @@ struct TrainingView: View {
 
     private var duelBriefing: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(L.s("DUEL LAB"))
+            Text(L.s("DUEL"))
                 .font(.caption.weight(.black))
                 .foregroundStyle(BrandPalette.accent)
 
@@ -243,7 +243,7 @@ struct TrainingView: View {
         VStack(alignment: .leading, spacing: 12) {
             SectionTitle(
                 title: L.s("Recent telemetry"),
-                detail: L.s("Every pass feeds your long-term banner profile and challenge progress.")
+                detail: L.s("Every pass updates your style profile and active challenge progress.")
             )
 
             if store.duelLog.isEmpty {

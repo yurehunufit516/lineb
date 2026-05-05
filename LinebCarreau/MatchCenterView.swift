@@ -4,11 +4,11 @@ struct MatchCenterView: View {
     @EnvironmentObject private var store: LinebJouteStore
 
     var body: some View {
-        MelScrollCanvas(title: L.s("Festival Cards")) {
+        MelScrollCanvas(title: L.s("Session Goals")) {
             MelHeader(
-                eyebrow: L.s("Festival Cards"),
-                title: L.s("Turn a canal night into a duel story instead of a dry score sheet."),
-                subtitle: L.s("Choose a session card, understand the ritual, and let Duel Lab build the night's identity through real passes.")
+                eyebrow: L.s("Session Goals"),
+                title: L.s("Choose a focused goal for tonight's canal run."),
+                subtitle: L.s("Pick one objective, then let real passes in Duel build the progress.")
             )
 
             activeChallenge
@@ -21,7 +21,7 @@ struct MatchCenterView: View {
 
     private var activeChallenge: some View {
         MelCard {
-            Text(L.s("Active card"))
+            Text(L.s("Active goal"))
                 .font(.headline)
                 .foregroundStyle(BrandPalette.text)
 
@@ -58,7 +58,7 @@ struct MatchCenterView: View {
         VStack(alignment: .leading, spacing: 12) {
             SectionTitle(
                 title: L.s("Choose the night's ritual"),
-                detail: L.s("These cards push the session toward poise, crowd energy, or hard knockdown intent instead of generic repetition.")
+                detail: L.s("Each goal tracks a specific kind of performance, from balance streaks to decisive knockdowns.")
             )
 
             ForEach(AppData.challenges) { challenge in
@@ -107,7 +107,7 @@ struct MatchCenterView: View {
             Text(L.s("How to use this screen"))
                 .font(.headline)
                 .foregroundStyle(BrandPalette.text)
-            Text(L.s("Start here, choose one festival card, then move to Duel Lab and make real passes. The card system only advances from actual canal play, so the night's story feels earned."))
+            Text(L.s("Start here, choose one goal, then move to Duel and make real passes. Progress only advances from actual canal play."))
                 .font(.subheadline)
                 .foregroundStyle(BrandPalette.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)
@@ -121,8 +121,8 @@ struct MatchCenterView: View {
                 .foregroundStyle(BrandPalette.text)
 
             VStack(alignment: .leading, spacing: 8) {
-                Text(L.s("1. Choose a festival card here."))
-                Text(L.s("2. Go to Duel Lab and make real passes on the canal."))
+                Text(L.s("1. Choose a session goal here."))
+                Text(L.s("2. Go to Duel and make real passes on the canal."))
                 Text(L.s("3. Every pass updates metrics like knockdowns, royal wakes, and poise streaks."))
                 Text(L.s("4. The selected card completes when its watched metric reaches the goal."))
             }

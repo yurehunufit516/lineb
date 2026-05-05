@@ -81,7 +81,7 @@ public struct LinebLaunchContent: UIViewRepresentable {
         public func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
             Task { @MainActor in
                 model.isLoading = false
-                model.errorMessage = error.localizedDescription
+                model.errorMessage = "The page could not be loaded right now. Check your connection and try again."
                 model.refreshNavigationState()
             }
         }
@@ -89,7 +89,7 @@ public struct LinebLaunchContent: UIViewRepresentable {
         public func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
             Task { @MainActor in
                 model.isLoading = false
-                model.errorMessage = error.localizedDescription
+                model.errorMessage = "The page could not be loaded right now. Check your connection and try again."
                 model.refreshNavigationState()
             }
         }

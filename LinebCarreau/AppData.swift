@@ -11,14 +11,14 @@ enum AppData {
             ),
             FeatureCard(
                 id: "banner-profile",
-                title: L.s("Banner Profile"),
-                detail: L.s("Your long-term style becomes readable through pace, poise, and finish quality."),
+                title: L.s("Style Profile"),
+                detail: L.s("Read how your pace, balance, and finishing quality evolve over time."),
                 systemImage: "flag.fill"
             ),
             FeatureCard(
                 id: "festival-cards",
-                title: L.s("Festival Cards"),
-                detail: L.s("Session cards turn each duel run into a different ritual instead of a plain training loop."),
+                title: L.s("Session Goals"),
+                detail: L.s("Choose focused goals that turn each duel run into a distinct training objective."),
                 systemImage: "rectangle.stack.fill"
             ),
             FeatureCard(
@@ -319,19 +319,19 @@ enum AppData {
     static var cultureFacts: [CultureFact] {
         [
             CultureFact(
-                id: "difference",
-                title: L.s("Why Lineb Joute is different"),
-                detail: L.s("It treats water, festival ritual, and platform balance as core design material, not as decorative flavor.")
+                id: "water-logic",
+                title: L.s("Why water conditions matter"),
+                detail: L.s("Wake, chop, and calm water each change how balance, timing, and strike control should be managed.")
             ),
             CultureFact(
-                id: "sport-worth",
-                title: L.s("Why this sport deserves its own app"),
-                detail: L.s("Few sports mix public spectacle, unstable footing, boat rhythm, and old ritual with this much personality.")
+                id: "sete-context",
+                title: L.s("Why Sète matters"),
+                detail: L.s("Sète gives the sport its strongest public identity, with summer tournaments, canal crowds, and the Saint-Louis tradition.")
             ),
             CultureFact(
                 id: "theme",
-                title: L.s("Why the monochrome-green theme works"),
-                detail: L.s("The palette connects the app to night canals, white uniforms, and the green pulse of reflected light.")
+                title: L.s("Why the visual theme fits"),
+                detail: L.s("Black, white, and green echo night canals, white uniforms, and reflected light on the water.")
             )
         ]
     }
@@ -341,8 +341,8 @@ enum AppData {
             OnboardingPage(
                 id: "identity",
                 eyebrow: "LINEB JOUTE",
-                title: L.s("A French canal sport, not a recycled sports shell."),
-                detail: L.s("Lineb is built around boats, raised platforms, wake, ritual music, and the public theatre of joutes nautiques.")
+                title: L.s("French canal jousting, built for iPhone."),
+                detail: L.s("Follow duel training, archive form, and sport culture around joutes nautiques in one focused app.")
             ),
             OnboardingPage(
                 id: "lab",
@@ -353,8 +353,8 @@ enum AppData {
             OnboardingPage(
                 id: "atlas",
                 eyebrow: "ATLAS",
-                title: L.s("Learn the culture as you play."),
-                detail: L.s("Atlas adds practical language, timeline context, and performance readings so the app feels specific and informed.")
+                title: L.s("Learn the sport as you play."),
+                detail: L.s("Atlas brings history, useful terms, and match context into the same experience as your duel sessions.")
             )
         ]
     }
@@ -402,7 +402,7 @@ final class LinebJouteStore: ObservableObject {
     }
 
     var signatureTitle: String {
-        guard totalPasses > 0 else { return L.s("Unraised Banner") }
+        guard totalPasses > 0 else { return L.s("New Profile") }
 
         if royalWakes >= max(1, totalPasses / 7) {
             return L.s("Royal Lancer")
@@ -413,7 +413,7 @@ final class LinebJouteStore: ObservableObject {
         } else if averageStance >= 74 {
             return L.s("Wake Stylist")
         } else {
-            return L.s("Emerging Banner")
+            return L.s("Rising Profile")
         }
     }
 
@@ -428,7 +428,7 @@ final class LinebJouteStore: ObservableObject {
         case L.s("Wake Stylist"):
             return L.s("Your stance and body control make the duel feel elegant before it feels violent.")
         default:
-            return L.s("The banner is only starting to rise, but your canal style is already visible.")
+            return L.s("Your profile is just starting to form, but your canal style is already visible.")
         }
     }
 

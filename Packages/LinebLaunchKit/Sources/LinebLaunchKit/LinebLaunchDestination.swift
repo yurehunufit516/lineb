@@ -32,12 +32,12 @@ public struct LinebLaunchDestination: View {
 
                 if let errorMessage = model.errorMessage {
                     VStack(spacing: 10) {
-                        Text("Connection issue")
+                        Text("Unable to load this page")
                             .font(.headline)
                         Text(errorMessage)
                             .font(.footnote)
                             .multilineTextAlignment(.center)
-                        Button("Reload") {
+                        Button("Try again") {
                             model.reload()
                         }
                         .buttonStyle(.borderedProminent)
