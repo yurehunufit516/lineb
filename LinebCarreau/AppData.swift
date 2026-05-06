@@ -212,6 +212,7 @@ enum AppData {
                 imageName: "JouteCanalPoster",
                 readTime: L.s("3 min read"),
                 eyebrow: L.s("ROOTS"),
+                theme: .heritage,
                 sections: [
                     AtlasSection(
                         id: "public-stage",
@@ -237,6 +238,7 @@ enum AppData {
                 imageName: "JouteTacticsPoster",
                 readTime: L.s("2 min read"),
                 eyebrow: L.s("TACTICS"),
+                theme: .tactics,
                 sections: [
                     AtlasSection(
                         id: "speed",
@@ -262,6 +264,7 @@ enum AppData {
                 imageName: "JouteFestivalPoster",
                 readTime: L.s("2 min read"),
                 eyebrow: L.s("FESTIVAL"),
+                theme: .festival,
                 sections: [
                     AtlasSection(
                         id: "summer-rhythm",

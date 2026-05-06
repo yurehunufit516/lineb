@@ -183,7 +183,27 @@ struct AtlasArticle: Identifiable {
     let imageName: String
     let readTime: String
     let eyebrow: String
+    let theme: AtlasArticleTheme
     let sections: [AtlasSection]
+}
+
+enum AtlasArticleTheme: String, CaseIterable, Identifiable {
+    case heritage
+    case tactics
+    case festival
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .heritage:
+            return L.s("Heritage")
+        case .tactics:
+            return L.s("Tactics")
+        case .festival:
+            return L.s("Festival")
+        }
+    }
 }
 
 struct AtlasSection: Identifiable {

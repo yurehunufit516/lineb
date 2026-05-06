@@ -16,6 +16,7 @@
 		010000000000000000000107 /* MatchCenterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 010000000000000000000007 /* MatchCenterView.swift */; };
 		010000000000000000000108 /* TrainingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 010000000000000000000008 /* TrainingView.swift */; };
 		010000000000000000000109 /* CultureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 010000000000000000000009 /* CultureView.swift */; };
+		010000000000000000000111 /* ArchiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 010000000000000000000011 /* ArchiveView.swift */; };
 		010000000000000000000110 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 010000000000000000000010 /* Assets.xcassets */; };
 		010000000000000000000112 /* BrandPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 010000000000000000000013 /* BrandPalette.swift */; };
 		010000000000000000000113 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 010000000000000000000014 /* Localization.swift */; };
@@ -37,6 +38,7 @@
 		010000000000000000000008 /* TrainingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingView.swift; sourceTree = "<group>"; };
 		010000000000000000000009 /* CultureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CultureView.swift; sourceTree = "<group>"; };
 		010000000000000000000010 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		010000000000000000000011 /* ArchiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveView.swift; sourceTree = "<group>"; };
 		010000000000000000000012 /* LinebCarreau.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LinebCarreau.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		010000000000000000000013 /* BrandPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandPalette.swift; sourceTree = "<group>"; };
 		010000000000000000000014 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
@@ -85,6 +87,7 @@
 				010000000000000000000007 /* MatchCenterView.swift */,
 				010000000000000000000008 /* TrainingView.swift */,
 				010000000000000000000009 /* CultureView.swift */,
+				010000000000000000000011 /* ArchiveView.swift */,
 				010000000000000000000149 /* ExploreView.swift */,
 				010000000000000000000153 /* Localizable.strings */,
 				010000000000000000000010 /* Assets.xcassets */,
@@ -187,6 +190,7 @@
 				010000000000000000000107 /* MatchCenterView.swift in Sources */,
 				010000000000000000000108 /* TrainingView.swift in Sources */,
 				010000000000000000000109 /* CultureView.swift in Sources */,
+				010000000000000000000111 /* ArchiveView.swift in Sources */,
 				010000000000000000000148 /* ExploreView.swift in Sources */,
 				010000000000000000000112 /* BrandPalette.swift in Sources */,
 				010000000000000000000113 /* Localization.swift in Sources */,
