@@ -70,6 +70,7 @@ public struct LinebLaunchContent: UIViewRepresentable {
         public func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             Task { @MainActor in
                 model.isLoading = false
+                model.errorMessage = nil
                 model.refreshNavigationState()
                 sessionStore.save(url: webView.url)
                 #if os(iOS)
@@ -78,10 +79,32 @@ public struct LinebLaunchContent: UIViewRepresentable {
             }
         }
 
+        public func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+            Task { @MainActor in
+                model.errorMessage = nil
+                model.refreshNavigationState()
+                sessionStore.save(url: webView.url)
+                #if os(iOS)
+                LinebWebViewFactory.activatePlaybackAudioSessionIfNeeded()
+                #endif
+            }
+        }
+
+        public func webView(_ webView: WKWebView, didReceiveServerRedirectForProvisionalNavigation navigation: WKNavigation!) {
+            Task { @MainActor in
+                model.refreshNavigationState()
+                sessionStore.save(url: webView.url)
+            }
+        }
+
         public func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
             Task { @MainActor in
                 model.isLoading = false
-                model.errorMessage = "The page could not be loaded right now. Check your connection and try again."
+                guard !isCancellationError(error) else {
+                    model.refreshNavigationState()
+                    return
+                }
+                model.errorMessage = friendlyErrorMessage(for: error)
                 model.refreshNavigationState()
             }
         }
@@ -89,8 +112,24 @@ public struct LinebLaunchContent: UIViewRepresentable {
         public func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
             Task { @MainActor in
                 model.isLoading = false
-                model.errorMessage = "The page could not be loaded right now. Check your connection and try again."
+                guard !isCancellationError(error) else {
+                    model.refreshNavigationState()
+                    return
+                }
+                model.errorMessage = friendlyErrorMessage(for: error)
                 model.refreshNavigationState()
+            }
+        }
+
+        public func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+            Task { @MainActor in
+                model.isLoading = false
+                model.errorMessage = "The page was interrupted and has been refreshed. If something still looks wrong, try again."
+                model.refreshNavigationState()
+                webView.reload()
+                #if os(iOS)
+                LinebWebViewFactory.activatePlaybackAudioSessionIfNeeded()
+                #endif
             }
         }
 
@@ -124,6 +163,7 @@ public struct LinebLaunchContent: UIViewRepresentable {
                     }
                     return nil
                 }
+                sessionStore.save(url: navigationAction.request.url)
                 webView.load(navigationAction.request)
             }
             return nil
@@ -213,6 +253,28 @@ public struct LinebLaunchContent: UIViewRepresentable {
             return !["http", "https", "file", "about"].contains(scheme)
         }
 
+        private func isCancellationError(_ error: Error) -> Bool {
+            let nsError = error as NSError
+            return nsError.domain == NSURLErrorDomain && nsError.code == NSURLErrorCancelled
+        }
+
+        private func friendlyErrorMessage(for error: Error) -> String {
+            let nsError = error as NSError
+
+            if nsError.domain == NSURLErrorDomain {
+                switch nsError.code {
+                case NSURLErrorNotConnectedToInternet, NSURLErrorNetworkConnectionLost:
+                    return "The page could not be loaded right now. Check your connection and try again."
+                case NSURLErrorTimedOut:
+                    return "The page took too long to respond. Try reloading in a moment."
+                default:
+                    break
+                }
+            }
+
+            return "The page could not be loaded right now. Check your connection and try again."
+        }
+
         @MainActor
         private func openExternally(_ url: URL) {
             guard UIApplication.shared.canOpenURL(url) else { return }
@@ -245,17 +307,23 @@ public final class LinebWebNavigationModel: ObservableObject {
 
     public func goBack() {
         guard webView?.canGoBack == true else { return }
+        errorMessage = nil
         webView?.goBack()
         refreshNavigationState()
     }
 
     public func goForward() {
         guard webView?.canGoForward == true else { return }
+        errorMessage = nil
         webView?.goForward()
         refreshNavigationState()
     }
 
     public func reload() {
+        errorMessage = nil
+        #if os(iOS)
+        LinebWebViewFactory.activatePlaybackAudioSessionIfNeeded()
+        #endif
         webView?.reload()
     }
 

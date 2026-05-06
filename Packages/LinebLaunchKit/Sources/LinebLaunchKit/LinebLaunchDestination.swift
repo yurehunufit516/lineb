@@ -57,6 +57,10 @@ public struct LinebLaunchDestination: View {
         .onAppear {
             LinebWebViewFactory.prewarm(url: config.initialURL, timeout: config.requestTimeout)
         }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
+            LinebWebViewFactory.activatePlaybackAudioSessionIfNeeded()
+            model.refreshNavigationState()
+        }
     }
 
     private func webContentTopInset(topInset: CGFloat) -> CGFloat {
